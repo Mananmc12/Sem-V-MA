@@ -1,0 +1,42 @@
+A51 MACRO ASSEMBLER  P9                                                                   11/16/2025 14:36:12 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.01
+OBJECT MODULE PLACED IN P9.obj
+ASSEMBLER INVOKED BY: C:\Keil\C51\BIN\A51.EXE P9\P9.asm SET(SMALL) DEBUG PRINT(.\P9.lst) OBJECT(P9.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     AGAIN:
+0000 D2B7              2         SETB P3.7       
+0002 110A              3         ACALL DELAY     
+0004 C2B7              4         CLR P3.7        
+0006 110A              5         ACALL DELAY     
+0008 80F6              6         SJMP AGAIN      
+                       7     
+000A 7B10              8     DELAY: MOV R3, #10H     
+000C 7C04              9     LOOP1: MOV R4, #04H
+000E DCFE             10     LOOP2: DJNZ R4, LOOP2 
+0010 DBFA             11            DJNZ R3, LOOP1
+0012 22               12            RET            
+                      13     
+                      14     END
+A51 MACRO ASSEMBLER  P9                                                                   11/16/2025 14:36:12 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+AGAIN. . . . . . .  C ADDR   0000H   A   
+DELAY. . . . . . .  C ADDR   000AH   A   
+LOOP1. . . . . . .  C ADDR   000CH   A   
+LOOP2. . . . . . .  C ADDR   000EH   A   
+P3 . . . . . . . .  D ADDR   00B0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

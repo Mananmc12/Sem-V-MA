@@ -1,0 +1,31 @@
+A51 MACRO ASSEMBLER  TEST1                                                                10/01/2025 07:55:08 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.01
+OBJECT MODULE PLACED IN TEST1.OBJ
+ASSEMBLER INVOKED BY: C:\Keil\C51\BIN\A51.EXE TEST1.ASM SET(SMALL) DEBUG EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000 7804              1     MOV R0,#04H
+0002 7913              2     MOV R1,#13H
+0004 7655              3     MOV @R0,#55H
+0006 77AA              4     MOV @R1,#0AAH
+0008 E6                5     MOV A,@R0
+0009 C7                6     XCH A,@R1
+000A F6                7     MOV @R0,A
+                       8     END
+A51 MACRO ASSEMBLER  TEST1                                                                10/01/2025 07:55:08 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

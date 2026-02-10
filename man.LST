@@ -1,0 +1,51 @@
+C51 COMPILER V8.16   MAN                                                                   10/03/2025 14:43:04 PAGE 1   
+
+
+C51 COMPILER V8.16, COMPILATION OF MODULE MAN
+OBJECT MODULE PLACED IN man.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE man.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include <REGX51.H>
+   2          
+   3          void delay(int t) {
+   4   1          int i, j;
+   5   1          for(i = 0; i < t; i++)
+   6   1              for(j = 0; j < 100; j++);
+   7   1      }
+   8          
+   9          void main() {
+  10   1          int i;
+  11   1          char leds[8] = {0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01, 0x00}; // moving bit
+  12   1      
+  13   1          while(1) {
+  14   2              // Phase 1: P1 D6?D0, P2 D1?D7
+  15   2              for(i = 0; i < 8; i++) {
+  16   3                  P1 = leds[i];      // keep D7 ON always
+  17   3                  P2 = leds[7];    // keep D0 ON always, reverse direction
+  18   3                  delay(200);
+  19   3              }
+  20   2      
+  21   2              // Phase 2: P1 D0?D6, P2 D7?D1
+  22   2              for(i = 7; i >= 0; i--) {
+  23   3                  P1 = leds[i];
+  24   3                  P2 = leds[7-i];
+  25   3                  delay(200);
+  26   3              }
+  27   2          }
+  28   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    138    ----
+   CONSTANT SIZE    =      8    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       8
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

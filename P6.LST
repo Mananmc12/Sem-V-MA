@@ -1,0 +1,53 @@
+A51 MACRO ASSEMBLER  P6                                                                   09/23/2025 12:29:33 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.01
+OBJECT MODULE PLACED IN P6.OBJ
+ASSEMBLER INVOKED BY: C:\Keil\C51\BIN\A51.EXE P6.ASM SET(SMALL) DEBUG EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2             ORG 0000H
+                       3     
+                       4     ;--- Using Direct Addressing Mode ---
+0000 E504              5             MOV A, 04H      ; Load R4 (Bank 0) into A
+0002 8513F0            6             MOV B, 13H      ; Load R3 (Bank 2) into B
+0005 85F004            7             MOV 04H, B      ; Store R3 into R4
+0008 F513              8             MOV 13H, A      ; Store old R4 into R3
+                       9     
+                      10     ;--- Using Register Addressing Mode ---
+000A 75D000           11             MOV PSW, #00H   ; Select Bank 0
+000D EC               12             MOV A, R4       ; Move R4 into A
+000E 75D010           13             MOV PSW, #10H   ; Select Bank 2
+0011 CB               14             XCH A, R3       ; Exchange A with R3
+0012 75D000           15             MOV PSW, #00H   ; Back to Bank 0
+0015 FC               16             MOV R4, A       ; Store swapped value into R4
+                      17     
+                      18     ;--- Using Indirect Addressing Mode ---
+0016 7804             19             MOV R0, #04H    ; R0 ? Address of R4 (Bank 0)
+0018 7913             20             MOV R1, #13H    ; R1 ? Address of R3 (Bank 2)
+001A E6               21             MOV A, @R0      ; Load R4 value
+001B 87F0             22             MOV B, @R1      ; Load R3 value
+001D A6F0             23             MOV @R0, B      ; Store into R4
+001F F7               24             MOV @R1, A      ; Store into R3
+                      25     
+0020 80FE             26             SJMP $          ; Stop program (infinite loop)
+                      27     
+                      28             END
+A51 MACRO ASSEMBLER  P6                                                                   09/23/2025 12:29:33 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+PSW. . . . . . . .  D ADDR   00D0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)
